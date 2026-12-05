@@ -53,17 +53,32 @@ with sync_playwright() as pw:
   assert page.goto(BASE+'/tiramisu-bakery/').status==200
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
   page.screenshot(path=str(OUT/f'bakery-{width}.png'))
-  page.locator('#category').select_option(label='Galletas')
-  assert page.locator('.product:visible').count()==3
-  add=page.locator('#cocadas .add')
-  add.click();add.click()
+  assert page.locator('.slide').count()==5
+  page.locator('.punto').first.click()
+  page.get_by_role('button',name='Siguiente').click()
+  assert page.locator('.slide.activa h2').text_content().strip()=='Pastel de Almendras'
+  page.get_by_role('button',name='Galletas',exact=True).click()
+  assert page.locator('.rejilla .tarjeta:visible').count()==3
+  page.locator('#q').fill('coco')
+  page.locator('.buscador button').click()
+  page.locator('#search-matches h3 a',has_text='Cocadas').click()
+  page.locator('[name=cantidad]').fill('2')
+  page.get_by_role('button',name='Agregar al carrito').click()
   page.reload()
-  assert page.locator('#count').inner_text()=='2'
-  page.locator('#items button').click()
-  assert page.locator('#total').inner_text()=='Total Q100'
-  page.locator('#checkout button').click()
-  assert 'Pedido de prueba completado. Total Q100' in page.locator('#receipt').inner_text()
-  assert page.locator('#count').inner_text()=='0'
+  assert page.locator('.contador-carrito').inner_text()=='2'
+  row=page.locator('.linea-carrito:visible')
+  row.locator('input').fill('1')
+  row.locator('input').press('Tab')
+  assert page.locator('.resumen-pedido .total strong').inner_text()=='Q100.00'
+  page.get_by_role('link',name='Continuar',exact=True).click()
+  assert page.locator('#aviso-demo').is_visible()
+  page.locator('.chip-fecha').first.click()
+  page.get_by_role('button',name='Confirmar pedido de prueba').click()
+  assert page.locator('.exito-pedido h1').text_content()=='¡Pedido de prueba confirmado!'
+  assert page.locator('.ficha-pedido .precio').inner_text()=='Q100.00'
+  assert page.locator('.contador-carrito').count()==0
+  page.get_by_role('link',name='Mis pedidos',exact=True).click()
+  assert 'Cocadas' in page.locator('#order-list').inner_text()
   page.close()
  browser.close()
 assert not errors,errors

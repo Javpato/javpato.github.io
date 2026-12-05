@@ -26,7 +26,9 @@ def main():
   for el in soup.select('[data-cv-role] a'):
    href=el['href'];parts=urllib.parse.urlsplit(href)
    fetch(urllib.parse.urljoin(route,href),(local.parent/parts.path).resolve())
- for asset in (ROOT/'tiramisu-bakery/assets').iterdir():
+ for page in (ROOT/'tiramisu-bakery').glob('**/*/index.html'):
+  fetch(page.parent.relative_to(ROOT).as_posix()+'/',page)
+ for asset in [*(ROOT/'tiramisu-bakery/assets').iterdir(), ROOT/'tiramisu-bakery/products.js', ROOT/'tiramisu-bakery/accounts.js']:
   fetch(str(asset.relative_to(ROOT)),asset)
  fetch('assets/cv/manifest.json',ROOT/'assets/cv/manifest.json')
  for relative in ['cv/profile.json','docs/CLAIMS.md','scripts/cv.py','build/validation.json']:

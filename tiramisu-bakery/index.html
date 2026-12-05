@@ -1,159 +1,486 @@
-<!doctype html>
-<html lang="es-GT">
+
+<!DOCTYPE html>
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#7a0049">
-  <title>Tiramisú Bakery · Menú de demostración</title>
-  <link rel="stylesheet" href="store.css">
-  <script defer src="store.js"></script>
-</head>
-<body>
-  <header>
-    <div class="wrap bar">
-      <a href="./" aria-label="Tiramisú Bakery, inicio"><img class="logo" src="assets/logo.png" alt="Tiramisú Bakery"></a>
-      <nav aria-label="Navegación principal"><a href="../#project-bakery">Portafolio</a><a href="#carrito">Carrito (<span id="count">0</span>)</a></nav>
-    </div>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="hero-copy"><h1>Repostería artesanal en Guatemala</h1>
-        <p>La tienda está en pausa. Explora el menú original y prepara un pedido de prueba.</p>
-        <a class="menu-link" href="#menu">Ver el menú ↓</a>
-      </div>
-      <div class="hero-photo"><img src="assets/tiramisu.webp" alt="El tiramisú de la casa" fetchpriority="high"></div>
-    </section>
-    <div class="wrap">
-      <section id="menu" aria-labelledby="menu-title">
-        <div class="section-head"><h2 id="menu-title">Nuestro menú</h2>
-          <label>Categoría <select id="category"><option value="">Todas</option>
-          <option>Antojitos</option>
-          <option>Galletas</option>
-          <option>Panes y Barras</option>
-          <option>Pasteles y Pies</option>
-          </select></label>
-        </div>
-        <div class="products">
-        <article class="product" data-category="Antojitos" data-lead="3" data-price="350" id="tiramisu">
-          <img src="assets/tiramisu.webp" alt="Tiramisú" loading="lazy" width="880" height="1100">
-          <div class="product-info">
-            <h3>Tiramisú</h3>
-            <p>Con queso mascarpone, café, chiquiadores y ron.</p>
-            <div class="buy"><span><strong>Q350</strong> </span><button type="button" class="add" aria-label="Agregar Tiramisú al carrito">Agregar</button></div>
-          </div>
-        </article>
-        <article class="product" data-category="Pasteles y Pies" data-lead="3" data-price="325" id="pie-de-queso">
-          <img src="assets/pie-de-queso.webp" alt="Pie de Queso" loading="lazy" width="828" height="828">
-          <div class="product-info">
-            <h3>Pie de Queso</h3>
-            <p>Con salsa de fresas, moras, arándanos y frambuesas.</p>
-            <div class="buy"><span><strong>Q325</strong> </span><button type="button" class="add" aria-label="Agregar Pie de Queso al carrito">Agregar</button></div>
-          </div>
-        </article>
-        <article class="product" data-category="Pasteles y Pies" data-lead="3" data-price="225" id="pastel-tres-leches">
-          <img src="assets/pastel-tres-leches.webp" alt="Pastel Tres Leches" loading="lazy" width="825" height="1100">
-          <div class="product-info">
-            <h3>Pastel Tres Leches</h3>
-            <p>Bizcocho bañado en tres leches y cubierto con merengue y canela.</p>
-            <div class="buy"><span><strong>Q225</strong> </span><button type="button" class="add" aria-label="Agregar Pastel Tres Leches al carrito">Agregar</button></div>
-          </div>
-        </article>
-        <article class="product" data-category="Pasteles y Pies" data-lead="3" data-price="200" id="pastel-almendras">
-          <img src="assets/pastel-almendras.webp" alt="Pastel de Almendras" loading="lazy" width="825" height="1100">
-          <div class="product-info">
-            <h3>Pastel de Almendras</h3>
-            <p>Dos capas de bizcocho de almendra con crema pastelera y almendra laminada.</p>
-            <div class="buy"><span><strong>Q200</strong> </span><button type="button" class="add" aria-label="Agregar Pastel de Almendras al carrito">Agregar</button></div>
-          </div>
-        </article>
-        <article class="product" data-category="Pasteles y Pies" data-lead="3" data-price="210" id="pastel-invertido-pina">
-          <img src="assets/pastel-invertido-pina.webp" alt="Pastel Invertido de Piña" loading="lazy" width="825" height="1100">
-          <div class="product-info">
-            <h3>Pastel Invertido de Piña</h3>
-            <p>Piña caramelizada sobre bizcocho suave de mantequilla.</p>
-            <div class="buy"><span><strong>Q210</strong> </span><button type="button" class="add" aria-label="Agregar Pastel Invertido de Piña al carrito">Agregar</button></div>
-          </div>
-        </article>
-        <article class="product" data-category="Antojitos" data-lead="3" data-price="250" id="pecan-sweet-potato-casserole">
-          <img src="assets/pecan-sweet-potato-casserole.webp" alt="Pecan Sweet Potato Casserole" loading="lazy" width="825" height="1100">
-          <div class="product-info">
-            <h3>Pecan Sweet Potato Casserole</h3>
-            <p>Camote horneado con cobertura crujiente de nuez pecana.</p>
-            <div class="buy"><span><strong>Q250</strong> </span><button type="button" class="add" aria-label="Agregar Pecan Sweet Potato Casserole al carrito">Agregar</button></div>
-          </div>
-        </article>
-        <article class="product" data-category="Antojitos" data-lead="3" data-price="225" id="relampagos">
-          <img src="assets/relampagos.webp" alt="Relámpagos" loading="lazy" width="1080" height="1080">
-          <div class="product-info">
-            <h3>Relámpagos</h3>
-            <p>Profiteroles rellenos de crema y bañados en chocolate y caramelo.</p>
-            <div class="buy"><span><strong>Q225</strong> 15 unidades</span><button type="button" class="add" aria-label="Agregar Relámpagos al carrito">Agregar</button></div>
-          </div>
-        </article>
-        <article class="product" data-category="Galletas" data-lead="2" data-price="100" id="galletas-italianas-almendras">
-          <img src="assets/galletas-italianas-almendras.webp" alt="Galletas Italianas de Almendras" loading="lazy" width="733" height="1100">
-          <div class="product-info">
-            <h3>Galletas Italianas de Almendras</h3>
-            <p>Galletas suaves de almendra espolvoreadas con azúcar glass.</p>
-            <div class="buy"><span><strong>Q100</strong> 2 paquetes de 13 galletas c/u</span><button type="button" class="add" aria-label="Agregar Galletas Italianas de Almendras al carrito">Agregar</button></div>
-          </div>
-        </article>
-        <article class="product" data-category="Galletas" data-lead="2" data-price="90" id="chocolate-crinkle-cookies">
-          <img src="assets/chocolate-crinkle-cookies.webp" alt="Chocolate Crinkle Cookies" loading="lazy" width="825" height="1100">
-          <div class="product-info">
-            <h3>Chocolate Crinkle Cookies</h3>
-            <p>Galletas de chocolate con su característico craquelado blanco.</p>
-            <div class="buy"><span><strong>Q90</strong> 2 paquetes de 15 galletas c/u</span><button type="button" class="add" aria-label="Agregar Chocolate Crinkle Cookies al carrito">Agregar</button></div>
-          </div>
-        </article>
-        <article class="product" data-category="Galletas" data-lead="2" data-price="100" id="cocadas">
-          <img src="assets/cocadas.webp" alt="Cocadas" loading="lazy" width="1080" height="1080">
-          <div class="product-info">
-            <h3>Cocadas</h3>
-            <p>Bocaditos de coco horneados, crujientes por fuera y suaves por dentro.</p>
-            <div class="buy"><span><strong>Q100</strong> 2 bolsas de 15 unidades c/u</span><button type="button" class="add" aria-label="Agregar Cocadas al carrito">Agregar</button></div>
-          </div>
-        </article>
-        <article class="product" data-category="Panes y Barras" data-lead="2" data-price="50" id="pan-de-banano">
-          <img src="assets/pan-de-banano.webp" alt="Pan de Banano" loading="lazy" width="825" height="1100">
-          <div class="product-info">
-            <h3>Pan de Banano</h3>
-            <p>Pan húmedo de banano maduro. Ideal para el café de la tarde.</p>
-            <div class="buy"><span><strong>Q50</strong> </span><button type="button" class="add" aria-label="Agregar Pan de Banano al carrito">Agregar</button></div>
-          </div>
-        </article>
-        <article class="product" data-category="Panes y Barras" data-lead="2" data-price="125" id="barras-pie-manzana">
-          <img src="assets/barras-pie-manzana.webp" alt="Barras de Pie de Manzana" loading="lazy" width="825" height="1100">
-          <div class="product-info">
-            <h3>Barras de Pie de Manzana</h3>
-            <p>Manzana en trozos sobre masa quebrada, con cubierta crujiente.</p>
-            <div class="buy"><span><strong>Q125</strong> </span><button type="button" class="add" aria-label="Agregar Barras de Pie de Manzana al carrito">Agregar</button></div>
-          </div>
-        </article>
-        <article class="product" data-category="Panes y Barras" data-lead="2" data-price="160" id="barras-manzana-arandanos">
-          <img src="assets/barras-manzana-arandanos.webp" alt="Barras de Manzana y Arándanos" loading="lazy" width="825" height="1100">
-          <div class="product-info">
-            <h3>Barras de Manzana y Arándanos</h3>
-            <p>La versión con arándanos, más jugosa y ligeramente ácida.</p>
-            <div class="buy"><span><strong>Q160</strong> </span><button type="button" class="add" aria-label="Agregar Barras de Manzana y Arándanos al carrito">Agregar</button></div>
-          </div>
-        </article>
-        </div>
-      </section>
-      <section id="carrito" aria-labelledby="cart-title">
-        <h2 id="cart-title">Tu carrito</h2>
-        <p id="empty">Tu carrito está vacío.</p>
-        <ul id="items"></ul>
-        <form id="checkout" hidden>
-          <strong id="total"></strong>
-          <label>Fecha de entrega de prueba <input type="date" id="delivery" required></label>
-          <button type="submit">Simular pedido</button>
-        </form>
-        <p id="receipt" role="status"></p>
-        <noscript>Activa JavaScript para probar los filtros y el carrito.</noscript>
-      </section>
-    </div>
-  </main>
-  <p id="notice" role="status" aria-live="polite"></p>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Tiramisú Bakery — Repostería artesanal en Guatemala</title>
+<meta content="Pasteles, galletas y postres artesanales hechos por encargo.
+Tiramisú, pie de queso, tres leches y más." name="description"/>
+<meta content="#A00164" name="theme-color"/>
+<link href="./assets/logo-magenta.png" rel="icon"/>
+<link href="./store.css?v=2" rel="stylesheet"/>
+<link href="./assets/focos.css" rel="stylesheet"/>
+<script src="./store.js?v=2" type="module"></script><meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/></head>
+<body data-route="">
+<a class="solo-lectores" href="#contenido">Saltar al contenido</a>
+<div class="aviso-temporal" role="note">
+<p>
+<strong>Aviso:</strong> la panadería aún no recibe pedidos por este sitio.
+      Por ahora, haz tu pedido por
+      <a href="https://wa.me/50240872620?text=%C2%A1Hola!%20Quisiera%20hacer%20un%20pedido." rel="noopener noreferrer" target="_blank">WhatsApp al 4087 2620</a>.
+    </p>
+</div>
+<header class="cabecera">
+<div class="contenedor">
+<a class="logo" href="./">
+<img alt="Tiramisú Bakery — inicio" height="238" src="./assets/logo-blanco.png" width="502"/>
+</a>
+<form action="./buscar/" class="buscador" method="get" role="search">
+<label class="solo-lectores" for="q">Buscar en el menú</label>
+<input autocomplete="off" id="q" maxlength="60" name="q" placeholder="Buscar pastel, chocolate, almendra…" type="search" value=""/>
+<button aria-label="Buscar" type="submit">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="7"></circle>
+<line x1="16.5" x2="21" y1="16.5" y2="21"></line>
+</svg>
+</button>
+</form>
+<nav class="nav">
+<a class="activo" href="./">Inicio</a>
+<a href="#contacto">Contacto</a>
+<a aria-label="Ver mi carrito" class="enlace-carrito" href="./pedido/carrito/">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="9" cy="20" r="1.4"></circle>
+<circle cx="18" cy="20" r="1.4"></circle>
+<path d="M2 3h3l2.4 12.2a1.6 1.6 0 001.6 1.3h8.6a1.6 1.6 0 001.6-1.3L21 7H6"></path>
+</svg>
+</a>
+<a class="enlace-cuenta" href="./cuenta/entrar/">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="8" r="4"></circle>
+<path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+</svg>
+            Entrar
+          </a>
+</nav>
+</div>
+</header>
+<main id="contenido">
+<section aria-label="Productos destacados" aria-roledescription="carrusel" class="slider" tabindex="0">
+<p class="rotulo-destacados">
+<span aria-hidden="true" class="punto-vivo"></span>
+      Nuestros favoritos
+    </p>
+<article aria-hidden="false" aria-label="1 de 5" class="slide activa">
+<a aria-label="Ver Pan de Banano" class="foto-enlace" href="./producto/pan-de-banano/">
+<img alt="Pan de Banano" class="foco-11" fetchpriority="high" src="./assets/pan-de-banano.jpg"/>
+</a>
+<div class="texto">
+<div class="contenedor u-sin-relleno">
+<p class="etiqueta-cat">Panes y Barras</p>
+<h2><a href="./producto/pan-de-banano/">Pan de Banano</a></h2>
+<p class="desc">Pan húmedo de banano maduro. Ideal para el café de la tarde.</p>
+<div class="precio-slide">Q50</div>
+<div class="acciones-slide">
+<a class="boton boton-crema" href="./producto/pan-de-banano/">
+                Ver más
+              </a>
+<a class="boton boton-contorno-claro" href="#menu">
+                Ver el menú
+              </a>
+</div>
+</div>
+</div>
+</article>
+<article aria-hidden="true" aria-label="2 de 5" class="slide">
+<a aria-label="Ver Pastel de Almendras" class="foto-enlace" href="./producto/pastel-almendras/">
+<img alt="Pastel de Almendras" class="foco-4" src="./assets/pastel-almendras.jpg"/>
+</a>
+<div class="texto">
+<div class="contenedor u-sin-relleno">
+<p class="etiqueta-cat">Pasteles y Pies</p>
+<h2><a href="./producto/pastel-almendras/">Pastel de Almendras</a></h2>
+<p class="desc">Dos capas de bizcocho de almendra con crema pastelera y almendra laminada.</p>
+<div class="precio-slide">Q200</div>
+<div class="acciones-slide">
+<a class="boton boton-crema" href="./producto/pastel-almendras/">
+                Ver más
+              </a>
+<a class="boton boton-contorno-claro" href="#menu">
+                Ver el menú
+              </a>
+</div>
+</div>
+</div>
+</article>
+<article aria-hidden="true" aria-label="3 de 5" class="slide">
+<a aria-label="Ver Pastel Tres Leches" class="foto-enlace" href="./producto/pastel-tres-leches/">
+<img alt="Pastel Tres Leches" class="foco-3" src="./assets/pastel-tres-leches.jpg"/>
+</a>
+<div class="texto">
+<div class="contenedor u-sin-relleno">
+<p class="etiqueta-cat">Pasteles y Pies</p>
+<h2><a href="./producto/pastel-tres-leches/">Pastel Tres Leches</a></h2>
+<p class="desc">Bizcocho bañado en tres leches y cubierto con merengue y canela.</p>
+<div class="precio-slide">Q225</div>
+<div class="acciones-slide">
+<a class="boton boton-crema" href="./producto/pastel-tres-leches/">
+                Ver más
+              </a>
+<a class="boton boton-contorno-claro" href="#menu">
+                Ver el menú
+              </a>
+</div>
+</div>
+</div>
+</article>
+<article aria-hidden="true" aria-label="4 de 5" class="slide">
+<a aria-label="Ver Pie de Queso" class="foto-enlace" href="./producto/pie-de-queso/">
+<img alt="Pie de Queso" class="foco-2" src="./assets/pie-de-queso.jpg"/>
+</a>
+<div class="texto">
+<div class="contenedor u-sin-relleno">
+<p class="etiqueta-cat">Pasteles y Pies</p>
+<h2><a href="./producto/pie-de-queso/">Pie de Queso</a></h2>
+<p class="desc">Con salsa de fresas, moras, arándanos y frambuesas.</p>
+<div class="precio-slide">Q325</div>
+<div class="acciones-slide">
+<a class="boton boton-crema" href="./producto/pie-de-queso/">
+                Ver más
+              </a>
+<a class="boton boton-contorno-claro" href="#menu">
+                Ver el menú
+              </a>
+</div>
+</div>
+</div>
+</article>
+<article aria-hidden="true" aria-label="5 de 5" class="slide">
+<a aria-label="Ver Tiramisú" class="foto-enlace" href="./producto/tiramisu/">
+<img alt="Tiramisú" class="foco-1" src="./assets/tiramisu.jpg"/>
+</a>
+<div class="texto">
+<div class="contenedor u-sin-relleno">
+<p class="etiqueta-cat">Antojitos</p>
+<h2><a href="./producto/tiramisu/">Tiramisú</a></h2>
+<p class="desc">Con queso mascarpone, café, chiquiadores y ron.</p>
+<div class="precio-slide">Q350</div>
+<div class="acciones-slide">
+<a class="boton boton-crema" href="./producto/tiramisu/">
+                Ver más
+              </a>
+<a class="boton boton-contorno-claro" href="#menu">
+                Ver el menú
+              </a>
+</div>
+</div>
+</div>
+</article>
+<button aria-label="Anterior" class="flecha izq" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 24 24">
+<polyline points="15 5 8 12 15 19"></polyline>
+</svg>
+</button>
+<button aria-label="Siguiente" class="flecha der" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 24 24">
+<polyline points="9 5 16 12 9 19"></polyline>
+</svg>
+</button>
+<div class="puntos">
+<button aria-label="Ir a Pan de Banano" class="punto activo" type="button"></button>
+<button aria-label="Ir a Pastel de Almendras" class="punto" type="button"></button>
+<button aria-label="Ir a Pastel Tres Leches" class="punto" type="button"></button>
+<button aria-label="Ir a Pie de Queso" class="punto" type="button"></button>
+<button aria-label="Ir a Tiramisú" class="punto" type="button"></button>
+</div>
+</section>
+<section class="seccion" id="menu">
+<div class="contenedor">
+<div aria-label="Filtrar por categoría" class="filtros" role="group">
+<button aria-pressed="true" class="filtro activo" data-filtro="todo" type="button">Todo</button>
+<button aria-pressed="false" class="filtro" data-filtro="pasteles-y-pies" type="button">Pasteles y Pies</button>
+<button aria-pressed="false" class="filtro" data-filtro="galletas" type="button">Galletas</button>
+<button aria-pressed="false" class="filtro" data-filtro="panes-y-barras" type="button">Panes y Barras</button>
+<button aria-pressed="false" class="filtro" data-filtro="antojitos" type="button">Antojitos</button>
+</div>
+<div class="rejilla">
+<article class="tarjeta" data-categoria="pasteles-y-pies" data-etiquetas="pastel, bizcocho, almendra, almendras, nuez, crema pastelera, vainilla, cumpleanos, capas">
+<div class="foto">
+<span class="cinta">Destacado</span>
+<a href="./producto/pastel-almendras/">
+<img alt="Pastel de Almendras" class="foco-4" loading="lazy" src="./assets/pastel-almendras.jpg"/>
+</a>
+</div>
+<div class="cuerpo">
+<p class="categoria">Pasteles y Pies</p>
+<h3><a href="./producto/pastel-almendras/">Pastel de Almendras</a></h3>
+<p class="descripcion">Dos capas de bizcocho de almendra con crema pastelera y almendra laminada.</p>
+<div class="pie">
+<span class="precio">Q200</span>
+</div>
+</div>
+</article>
+<article class="tarjeta" data-categoria="pasteles-y-pies" data-etiquetas="pastel, bizcocho, pina, fruta, caramelo, mantequilla, cereza, invertido, tropical">
+<div class="foto">
+<a href="./producto/pastel-invertido-pina/">
+<img alt="Pastel Invertido de Piña" class="foco-5" loading="lazy" src="./assets/pastel-invertido-pina.jpg"/>
+</a>
+</div>
+<div class="cuerpo">
+<p class="categoria">Pasteles y Pies</p>
+<h3><a href="./producto/pastel-invertido-pina/">Pastel Invertido de Piña</a></h3>
+<p class="descripcion">Piña caramelizada sobre bizcocho suave de mantequilla.</p>
+<div class="pie">
+<span class="precio">Q210</span>
+</div>
+</div>
+</article>
+<article class="tarjeta" data-categoria="pasteles-y-pies" data-etiquetas="pastel, bizcocho, tres leches, leche, crema, merengue, canela, humedo, cumpleanos, clasico, latinoamericano">
+<div class="foto">
+<span class="cinta">Destacado</span>
+<a href="./producto/pastel-tres-leches/">
+<img alt="Pastel Tres Leches" class="foco-3" loading="lazy" src="./assets/pastel-tres-leches.jpg"/>
+</a>
+</div>
+<div class="cuerpo">
+<p class="categoria">Pasteles y Pies</p>
+<h3><a href="./producto/pastel-tres-leches/">Pastel Tres Leches</a></h3>
+<p class="descripcion">Bizcocho bañado en tres leches y cubierto con merengue y canela.</p>
+<div class="pie">
+<span class="precio">Q225</span>
+</div>
+</div>
+</article>
+<article class="tarjeta" data-categoria="pasteles-y-pies" data-etiquetas="pie, tarta, pastel, cheesecake, queso crema, fresas, moras, arandanos, frambuesas, frutos rojos, fruta, galleta, cremoso">
+<div class="foto">
+<span class="cinta">Destacado</span>
+<a href="./producto/pie-de-queso/">
+<img alt="Pie de Queso" class="foco-2" loading="lazy" src="./assets/pie-de-queso.jpg"/>
+</a>
+</div>
+<div class="cuerpo">
+<p class="categoria">Pasteles y Pies</p>
+<h3><a href="./producto/pie-de-queso/">Pie de Queso</a></h3>
+<p class="descripcion">Con salsa de fresas, moras, arándanos y frambuesas.</p>
+<div class="pie">
+<span class="precio">Q325</span>
+</div>
+</div>
+</article>
+<article class="tarjeta" data-categoria="galletas" data-etiquetas="galleta, galletas, cookies, chocolate, cacao, cocoa, craquelado, crinkle, azucar glass, regalo">
+<div class="foto">
+<a href="./producto/chocolate-crinkle-cookies/">
+<img alt="Chocolate Crinkle Cookies" class="foco-9" loading="lazy" src="./assets/chocolate-crinkle-cookies.jpg"/>
+</a>
+</div>
+<div class="cuerpo">
+<p class="categoria">Galletas</p>
+<h3><a href="./producto/chocolate-crinkle-cookies/">Chocolate Crinkle Cookies</a></h3>
+<p class="descripcion">Galletas de chocolate con su característico craquelado blanco.</p>
+<div class="pie">
+<span class="precio">Q90</span>
+<span class="unidad">2 paquetes de 15 galletas c/u</span>
+</div>
+</div>
+</article>
+<article class="tarjeta" data-categoria="galletas" data-etiquetas="galleta, galletas, bocadito, coco, cocada, horneado, crujiente, sin harina, tradicional">
+<div class="foto">
+<a href="./producto/cocadas/">
+<img alt="Cocadas" class="foco-10" loading="lazy" src="./assets/cocadas.jpg"/>
+</a>
+</div>
+<div class="cuerpo">
+<p class="categoria">Galletas</p>
+<h3><a href="./producto/cocadas/">Cocadas</a></h3>
+<p class="descripcion">Bocaditos de coco horneados, crujientes por fuera y suaves por dentro.</p>
+<div class="pie">
+<span class="precio">Q100</span>
+<span class="unidad">2 bolsas de 15 unidades c/u</span>
+</div>
+</div>
+</article>
+<article class="tarjeta" data-categoria="galletas" data-etiquetas="galleta, galletas, almendra, almendras, nuez, azucar glass, italiano, amaretti, suave, regalo">
+<div class="foto">
+<a href="./producto/galletas-italianas-almendras/">
+<img alt="Galletas Italianas de Almendras" class="foco-8" loading="lazy" src="./assets/galletas-italianas-almendras.jpg"/>
+</a>
+</div>
+<div class="cuerpo">
+<p class="categoria">Galletas</p>
+<h3><a href="./producto/galletas-italianas-almendras/">Galletas Italianas de Almendras</a></h3>
+<p class="descripcion">Galletas suaves de almendra espolvoreadas con azúcar glass.</p>
+<div class="pie">
+<span class="precio">Q100</span>
+<span class="unidad">2 paquetes de 13 galletas c/u</span>
+</div>
+</div>
+</article>
+<article class="tarjeta" data-categoria="panes-y-barras" data-etiquetas="barra, barras, pie, manzana, arandanos, blueberry, frutos rojos, canela, crumble, fruta, para compartir">
+<div class="foto">
+<a href="./producto/barras-manzana-arandanos/">
+<img alt="Barras de Manzana y Arándanos" class="foco-13" loading="lazy" src="./assets/barras-manzana-arandanos.jpg"/>
+</a>
+</div>
+<div class="cuerpo">
+<p class="categoria">Panes y Barras</p>
+<h3><a href="./producto/barras-manzana-arandanos/">Barras de Manzana y Arándanos</a></h3>
+<p class="descripcion">La versión con arándanos, más jugosa y ligeramente ácida.</p>
+<div class="pie">
+<span class="precio">Q160</span>
+</div>
+</div>
+</article>
+<article class="tarjeta" data-categoria="panes-y-barras" data-etiquetas="barra, barras, pie, tarta, manzana, canela, masa quebrada, crumble, crujiente, fruta, para compartir">
+<div class="foto">
+<a href="./producto/barras-pie-manzana/">
+<img alt="Barras de Pie de Manzana" class="foco-12" loading="lazy" src="./assets/barras-pie-manzana.jpg"/>
+</a>
+</div>
+<div class="cuerpo">
+<p class="categoria">Panes y Barras</p>
+<h3><a href="./producto/barras-pie-manzana/">Barras de Pie de Manzana</a></h3>
+<p class="descripcion">Manzana en trozos sobre masa quebrada, con cubierta crujiente.</p>
+<div class="pie">
+<span class="precio">Q125</span>
+</div>
+</div>
+</article>
+<article class="tarjeta" data-categoria="panes-y-barras" data-etiquetas="pan, panque, bizcocho, banano, platano, humedo, desayuno, cafe, merienda, economico">
+<div class="foto">
+<a href="./producto/pan-de-banano/">
+<img alt="Pan de Banano" class="foco-11" loading="lazy" src="./assets/pan-de-banano.jpg"/>
+</a>
+</div>
+<div class="cuerpo">
+<p class="categoria">Panes y Barras</p>
+<h3><a href="./producto/pan-de-banano/">Pan de Banano</a></h3>
+<p class="descripcion">Pan húmedo de banano maduro. Ideal para el café de la tarde.</p>
+<div class="pie">
+<span class="precio">Q50</span>
+</div>
+</div>
+</article>
+<article class="tarjeta" data-categoria="antojitos" data-etiquetas="postre, camote, batata, nuez, pecana, pecan, horneado, crujiente, navidad, accion de gracias, americano">
+<div class="foto">
+<a href="./producto/pecan-sweet-potato-casserole/">
+<img alt="Pecan Sweet Potato Casserole" class="foco-6" loading="lazy" src="./assets/pecan-sweet-potato-casserole.jpg"/>
+</a>
+</div>
+<div class="cuerpo">
+<p class="categoria">Antojitos</p>
+<h3><a href="./producto/pecan-sweet-potato-casserole/">Pecan Sweet Potato Casserole</a></h3>
+<p class="descripcion">Camote horneado con cobertura crujiente de nuez pecana.</p>
+<div class="pie">
+<span class="precio">Q250</span>
+</div>
+</div>
+</article>
+<article class="tarjeta" data-categoria="antojitos" data-etiquetas="postre, bocadito, profiterol, profiteroles, eclair, choux, crema, chocolate, caramelo, frances, fiesta">
+<div class="foto">
+<a href="./producto/relampagos/">
+<img alt="Relámpagos" class="foco-7" loading="lazy" src="./assets/relampagos.jpg"/>
+</a>
+</div>
+<div class="cuerpo">
+<p class="categoria">Antojitos</p>
+<h3><a href="./producto/relampagos/">Relámpagos</a></h3>
+<p class="descripcion">Profiteroles rellenos de crema y bañados en chocolate y caramelo.</p>
+<div class="pie">
+<span class="precio">Q225</span>
+<span class="unidad">15 unidades</span>
+</div>
+</div>
+</article>
+<article class="tarjeta" data-categoria="antojitos" data-etiquetas="pastel, postre, tiramisu, mascarpone, queso, cafe, ron, chiquiadores, italiano, cremoso, sin horno, clasico">
+<div class="foto">
+<span class="cinta">Destacado</span>
+<a href="./producto/tiramisu/">
+<img alt="Tiramisú" class="foco-1" loading="lazy" src="./assets/tiramisu.jpg"/>
+</a>
+</div>
+<div class="cuerpo">
+<p class="categoria">Antojitos</p>
+<h3><a href="./producto/tiramisu/">Tiramisú</a></h3>
+<p class="descripcion">Con queso mascarpone, café, chiquiadores y ron.</p>
+<div class="pie">
+<span class="precio">Q350</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="seccion crema">
+<div class="contenedor">
+<div class="encabezado-seccion centrado">
+<p class="subtitulo oscuro">Así de sencillo</p>
+<h2 class="titulo-seccion oscuro">Cómo pedir</h2>
+<div class="barra-acento centrada magenta"></div>
+</div>
+<div class="pasos-como">
+<div class="paso-como">
+<div class="numero-paso">1</div>
+<h3>Elige</h3>
+<p>Escoge del menú lo que quieras. Todo se hornea por encargo.</p>
+</div>
+<div class="paso-como">
+<div class="numero-paso">2</div>
+<h3>Agenda</h3>
+<p>Dinos tu dirección y elige el día de entrega, con la
+             anticipación que necesita cada producto.</p>
+</div>
+<div class="paso-como">
+<div class="numero-paso">3</div>
+<h3>Recibe</h3>
+<p>Te avisamos cuando vaya en camino. Recién hecho, hasta tu
+             puerta el día acordado.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="pie-sitio" id="contacto">
+<div class="contenedor">
+<div class="columnas">
+<div>
+<img alt="Tiramisú Bakery" src="./assets/logo-blanco.png"/>
+<p>Repostería artesanal hecha por encargo en Guatemala.
+             Cada pedido se hornea el día que te lo llevamos.</p>
+</div>
+<div>
+<h4>Navegación</h4>
+<ul>
+<li><a href="./">Inicio</a></li>
+<li><a href="./menu/">Menú completo</a></li>
+<li><a href="./menu/pasteles-y-pies/">Pasteles y Pies</a></li>
+<li><a href="./menu/galletas/">Galletas</a></li>
+<li><a href="./menu/panes-y-barras/">Panes y Barras</a></li>
+<li><a href="./menu/antojitos/">Antojitos</a></li>
+</ul>
+</div>
+<div>
+<h4>Contacto</h4>
+<ul>
+<li>
+<a class="con-icono" href="https://wa.me/50240872620" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24">
+<path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"></path>
+<path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.87 9.87 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.23.85.86-3.15-.2-.32a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.83 2.41a8.19 8.19 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23z"></path>
+</svg>
+                WhatsApp 4087 2620
+              </a>
+</li>
+<li>
+<a class="con-icono" href="https://www.instagram.com/tiramisubakerygt/" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="5" width="18" x="3" y="3"></rect>
+<circle cx="12" cy="12" r="4"></circle>
+<circle cx="17.5" cy="6.5" fill="currentColor" r="1.2"></circle>
+</svg>
+                @tiramisubakerygt
+              </a>
+</li>
+<li>Pedidos con anticipación</li>
+</ul>
+</div>
+</div>
+<div class="legal">
+<span>© 2026 Tiramisú Bakery. Todos los derechos reservados.</span>
+<span>Guatemala</span>
+</div>
+</div>
+</footer>
+<script src="./assets/inicio.js"></script>
 </body>
 </html>

@@ -56,7 +56,7 @@ def validate(directory,config=None):
  if not config and directory==ROOT/'assets/cv':
   assert set(manifest['files'])==set(p['roles'])
   subprocess.run([sys.executable,str(ROOT/'scripts/cv.py'),'check-generated'],check=True)
-  for path in [ROOT/'index.html',ROOT/'funPage/index.html',ROOT/'cvs/index.html',ROOT/'tiramisu-bakery/index.html']:
+  for path in [ROOT/'index.html',ROOT/'funPage/index.html',ROOT/'cvs/index.html',*sorted((ROOT/'tiramisu-bakery').rglob('index.html'))]:
    soup=BeautifulSoup(path.read_text(),'html.parser')
    library = path.parent == ROOT/'cvs'
    assert len(soup.select('[data-cv-role]')) == (len(p['roles']) if library else 0)

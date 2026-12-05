@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es-GT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7a0049">
+  <title>Tiramisú Bakery · Menú de demostración</title>
+  <link rel="stylesheet" href="store.css">
+  <script defer src="store.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="./" aria-label="Tiramisú Bakery, inicio"><img class="logo" src="assets/logo.png" alt="Tiramisú Bakery"></a>
+      <nav aria-label="Navegación principal"><a href="../#project-bakery">Portafolio</a><a href="#carrito">Carrito (<span id="count">0</span>)</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><h1>Repostería artesanal en Guatemala</h1>
+        <p>La tienda está en pausa. Explora el menú original y prepara un pedido de prueba.</p>
+        <a class="menu-link" href="#menu">Ver el menú ↓</a>
+      </div>
+      <div class="hero-photo"><img src="assets/tiramisu.webp" alt="El tiramisú de la casa" fetchpriority="high"></div>
+    </section>
+    <div class="wrap">
+      <section id="menu" aria-labelledby="menu-title">
+        <div class="section-head"><h2 id="menu-title">Nuestro menú</h2>
+          <label>Categoría <select id="category"><option value="">Todas</option>
+          <option>Antojitos</option>
+          <option>Galletas</option>
+          <option>Panes y Barras</option>
+          <option>Pasteles y Pies</option>
+          </select></label>
+        </div>
+        <div class="products">
+        <article class="product" data-category="Antojitos" data-lead="3" data-price="350" id="tiramisu">
+          <img src="assets/tiramisu.webp" alt="Tiramisú" loading="lazy" width="880" height="1100">
+          <div class="product-info">
+            <h3>Tiramisú</h3>
+            <p>Con queso mascarpone, café, chiquiadores y ron.</p>
+            <div class="buy"><span><strong>Q350</strong> </span><button type="button" class="add" aria-label="Agregar Tiramisú al carrito">Agregar</button></div>
+          </div>
+        </article>
+        <article class="product" data-category="Pasteles y Pies" data-lead="3" data-price="325" id="pie-de-queso">
+          <img src="assets/pie-de-queso.webp" alt="Pie de Queso" loading="lazy" width="828" height="828">
+          <div class="product-info">
+            <h3>Pie de Queso</h3>
+            <p>Con salsa de fresas, moras, arándanos y frambuesas.</p>
+            <div class="buy"><span><strong>Q325</strong> </span><button type="button" class="add" aria-label="Agregar Pie de Queso al carrito">Agregar</button></div>
+          </div>
+        </article>
+        <article class="product" data-category="Pasteles y Pies" data-lead="3" data-price="225" id="pastel-tres-leches">
+          <img src="assets/pastel-tres-leches.webp" alt="Pastel Tres Leches" loading="lazy" width="825" height="1100">
+          <div class="product-info">
+            <h3>Pastel Tres Leches</h3>
+            <p>Bizcocho bañado en tres leches y cubierto con merengue y canela.</p>
+            <div class="buy"><span><strong>Q225</strong> </span><button type="button" class="add" aria-label="Agregar Pastel Tres Leches al carrito">Agregar</button></div>
+          </div>
+        </article>
+        <article class="product" data-category="Pasteles y Pies" data-lead="3" data-price="200" id="pastel-almendras">
+          <img src="assets/pastel-almendras.webp" alt="Pastel de Almendras" loading="lazy" width="825" height="1100">
+          <div class="product-info">
+            <h3>Pastel de Almendras</h3>
+            <p>Dos capas de bizcocho de almendra con crema pastelera y almendra laminada.</p>
+            <div class="buy"><span><strong>Q200</strong> </span><button type="button" class="add" aria-label="Agregar Pastel de Almendras al carrito">Agregar</button></div>
+          </div>
+        </article>
+        <article class="product" data-category="Pasteles y Pies" data-lead="3" data-price="210" id="pastel-invertido-pina">
+          <img src="assets/pastel-invertido-pina.webp" alt="Pastel Invertido de Piña" loading="lazy" width="825" height="1100">
+          <div class="product-info">
+            <h3>Pastel Invertido de Piña</h3>
+            <p>Piña caramelizada sobre bizcocho suave de mantequilla.</p>
+            <div class="buy"><span><strong>Q210</strong> </span><button type="button" class="add" aria-label="Agregar Pastel Invertido de Piña al carrito">Agregar</button></div>
+          </div>
+        </article>
+        <article class="product" data-category="Antojitos" data-lead="3" data-price="250" id="pecan-sweet-potato-casserole">
+          <img src="assets/pecan-sweet-potato-casserole.webp" alt="Pecan Sweet Potato Casserole" loading="lazy" width="825" height="1100">
+          <div class="product-info">
+            <h3>Pecan Sweet Potato Casserole</h3>
+            <p>Camote horneado con cobertura crujiente de nuez pecana.</p>
+            <div class="buy"><span><strong>Q250</strong> </span><button type="button" class="add" aria-label="Agregar Pecan Sweet Potato Casserole al carrito">Agregar</button></div>
+          </div>
+        </article>
+        <article class="product" data-category="Antojitos" data-lead="3" data-price="225" id="relampagos">
+          <img src="assets/relampagos.webp" alt="Relámpagos" loading="lazy" width="1080" height="1080">
+          <div class="product-info">
+            <h3>Relámpagos</h3>
+            <p>Profiteroles rellenos de crema y bañados en chocolate y caramelo.</p>
+            <div class="buy"><span><strong>Q225</strong> 15 unidades</span><button type="button" class="add" aria-label="Agregar Relámpagos al carrito">Agregar</button></div>
+          </div>
+        </article>
+        <article class="product" data-category="Galletas" data-lead="2" data-price="100" id="galletas-italianas-almendras">
+          <img src="assets/galletas-italianas-almendras.webp" alt="Galletas Italianas de Almendras" loading="lazy" width="733" height="1100">
+          <div class="product-info">
+            <h3>Galletas Italianas de Almendras</h3>
+            <p>Galletas suaves de almendra espolvoreadas con azúcar glass.</p>
+            <div class="buy"><span><strong>Q100</strong> 2 paquetes de 13 galletas c/u</span><button type="button" class="add" aria-label="Agregar Galletas Italianas de Almendras al carrito">Agregar</button></div>
+          </div>
+        </article>
+        <article class="product" data-category="Galletas" data-lead="2" data-price="90" id="chocolate-crinkle-cookies">
+          <img src="assets/chocolate-crinkle-cookies.webp" alt="Chocolate Crinkle Cookies" loading="lazy" width="825" height="1100">
+          <div class="product-info">
+            <h3>Chocolate Crinkle Cookies</h3>
+            <p>Galletas de chocolate con su característico craquelado blanco.</p>
+            <div class="buy"><span><strong>Q90</strong> 2 paquetes de 15 galletas c/u</span><button type="button" class="add" aria-label="Agregar Chocolate Crinkle Cookies al carrito">Agregar</button></div>
+          </div>
+        </article>
+        <article class="product" data-category="Galletas" data-lead="2" data-price="100" id="cocadas">
+          <img src="assets/cocadas.webp" alt="Cocadas" loading="lazy" width="1080" height="1080">
+          <div class="product-info">
+            <h3>Cocadas</h3>
+            <p>Bocaditos de coco horneados, crujientes por fuera y suaves por dentro.</p>
+            <div class="buy"><span><strong>Q100</strong> 2 bolsas de 15 unidades c/u</span><button type="button" class="add" aria-label="Agregar Cocadas al carrito">Agregar</button></div>
+          </div>
+        </article>
+        <article class="product" data-category="Panes y Barras" data-lead="2" data-price="50" id="pan-de-banano">
+          <img src="assets/pan-de-banano.webp" alt="Pan de Banano" loading="lazy" width="825" height="1100">
+          <div class="product-info">
+            <h3>Pan de Banano</h3>
+            <p>Pan húmedo de banano maduro. Ideal para el café de la tarde.</p>
+            <div class="buy"><span><strong>Q50</strong> </span><button type="button" class="add" aria-label="Agregar Pan de Banano al carrito">Agregar</button></div>
+          </div>
+        </article>
+        <article class="product" data-category="Panes y Barras" data-lead="2" data-price="125" id="barras-pie-manzana">
+          <img src="assets/barras-pie-manzana.webp" alt="Barras de Pie de Manzana" loading="lazy" width="825" height="1100">
+          <div class="product-info">
+            <h3>Barras de Pie de Manzana</h3>
+            <p>Manzana en trozos sobre masa quebrada, con cubierta crujiente.</p>
+            <div class="buy"><span><strong>Q125</strong> </span><button type="button" class="add" aria-label="Agregar Barras de Pie de Manzana al carrito">Agregar</button></div>
+          </div>
+        </article>
+        <article class="product" data-category="Panes y Barras" data-lead="2" data-price="160" id="barras-manzana-arandanos">
+          <img src="assets/barras-manzana-arandanos.webp" alt="Barras de Manzana y Arándanos" loading="lazy" width="825" height="1100">
+          <div class="product-info">
+            <h3>Barras de Manzana y Arándanos</h3>
+            <p>La versión con arándanos, más jugosa y ligeramente ácida.</p>
+            <div class="buy"><span><strong>Q160</strong> </span><button type="button" class="add" aria-label="Agregar Barras de Manzana y Arándanos al carrito">Agregar</button></div>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section id="carrito" aria-labelledby="cart-title">
+        <h2 id="cart-title">Tu carrito</h2>
+        <p id="empty">Tu carrito está vacío.</p>
+        <ul id="items"></ul>
+        <form id="checkout" hidden>
+          <strong id="total"></strong>
+          <label>Fecha de entrega de prueba <input type="date" id="delivery" required></label>
+          <button type="submit">Simular pedido</button>
+        </form>
+        <p id="receipt" role="status"></p>
+        <noscript>Activa JavaScript para probar los filtros y el carrito.</noscript>
+      </section>
+    </div>
+  </main>
+  <p id="notice" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -15,16 +15,19 @@ def main():
    if local.suffix=='.css':assert mime=='text/css',(relative,mime)
    if local.suffix=='.tex':assert mime in ['application/x-tex','text/plain','application/octet-stream'],(relative,mime)
    results.append({'url':url,'status':response.status,'mime':mime,'matches_local':True,'sha256':hashlib.sha256(data).hexdigest()})
- for route,local in [('',ROOT/'index.html'),('funPage/',ROOT/'funPage/index.html')]:
+ for route in ['', 'funPage/', 'cvs/', 'tiramisu-bakery/']:
+  local=ROOT/route/'index.html'
   fetch(route,local);soup=BeautifulSoup(local.read_text(),'html.parser')
   for node,attr in [('link[rel=stylesheet]','href'),('script[src]','src')]:
    for el in soup.select(node):
     href=el[attr];parts=urllib.parse.urlsplit(href)
     if parts.scheme or parts.netloc:continue
     fetch(urllib.parse.urljoin(route,href),local.parent/parts.path)
-  for el in soup.select('#cvs a'):
+  for el in soup.select('[data-cv-role] a'):
    href=el['href'];parts=urllib.parse.urlsplit(href)
    fetch(urllib.parse.urljoin(route,href),(local.parent/parts.path).resolve())
+ for asset in (ROOT/'tiramisu-bakery/assets').iterdir():
+  fetch(str(asset.relative_to(ROOT)),asset)
  fetch('assets/cv/manifest.json',ROOT/'assets/cv/manifest.json')
  for relative in ['cv/profile.json','docs/CLAIMS.md','scripts/cv.py','build/validation.json']:
   try:

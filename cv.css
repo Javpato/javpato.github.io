@@ -568,7 +568,7 @@ footer {
 /* Shared profile and CV presentation */
 .cv-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:20px 0; }
 .cv-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:20px; }
-.cv-card h4, .portfolio-project h4 { font-size:18px; font-weight:700; line-height:1.4; margin:0 0 8px; }
+.cv-card h2, .portfolio-project h4 { font-size:18px; font-weight:700; line-height:1.4; margin:0 0 8px; }
 .cv-card p { margin:8px 0 16px; }
 .cv-actions, .project-links { display:flex; flex-wrap:wrap; gap:10px 16px; }
 .cv-actions a { text-decoration:underline; text-underline-offset:3px; padding:5px 0; }
@@ -581,3 +581,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
 @media(max-width:600px) { .cv-grid { grid-template-columns:1fr; } h1 { font-size:27px; } hgroup nobr { white-space:normal; } .cv-card { padding:16px; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 .cv-card p, .portfolio-project p { text-align:left; }
+
+.cv-library { padding: 32px 0; text-align: left; }
+.cv-library h1 { line-height: 1.15; }

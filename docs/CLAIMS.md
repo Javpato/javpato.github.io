@@ -8,7 +8,7 @@ Reviewed 17 November 2026. VERIFIED means supported at the stated provenance lev
 |---|---|---|
 | Name, email, GitHub, LinkedIn | VERIFIED against owner-authored project material | Existing normal/fun pages and seven historical CV sources; links checked separately |
 | Paris-Saclay double Bachelor in Mathematics and Computer Science | VERIFIED against supplied owner description and existing CVs | English explanatory degree title retained; no credential equivalency invented |
-| Expected June 2028; average 16.72/20 | VERIFIED by explicit owner confirmation | No transcript audit; grade period unspecified, no cumulative label/GPA conversion/rank |
+| Expected June 2028; first-year average 16.72/20 | VERIFIED by explicit owner confirmation | Owner confirmed the first-year period on 5 December 2026 |
 | September 2025 start | Existing self-report, consistent across portfolio and CVs | Existing dated update and CVs, not enrollment-record audit |
 | Language levels | EXISTING BUT UNVERIFIED externally | Self-reported in prior CVs; retained as self-assessments, not certificates |
 | Build Sprint first place, November 2026 | VERIFIED from organizer text provided by owner | Announcement names “Battle Towear”; owner identifies it as Battle Tower. BuildNXT brand supplied by owner. Prize amount omitted |
@@ -43,4 +43,4 @@ Code establishes implemented behavior, not authorship by itself. Existing owner-
 
 All seven inputs were local PDFs with complete fenced LaTeX in their adjacent Markdown files: `Javier_Gomez_CV`, `_Apple`, `_Meta`, `_Security`, `_Student`, `_Quantitative`, and `_EPFL`. None had a public PDF/TeX URL in the inspected portfolio baseline. Their PDFs and Markdown sources remain unchanged in the owner's original folder. No public CV URLs required redirects.
 
-Four replacements live at `/assets/cv/javier-gomez-mijangos-<role>.pdf` and `.tex`, where role is `ai-ml-research`, `software-engineering`, `quantitative-research`, or `general-research`. Both `/` and `/funPage/` link to these same artifacts. There are no employer-specific duplicates on the website.
+Four replacements live at `/assets/cv/javier-gomez-mijangos-<role>.pdf` and `.tex`, where role is `ai-ml-research`, `software-engineering`, `quantitative-research`, or `general-research`. Both `/` and `/funPage/` link to the CV library at `/cvs/`. There are no employer-specific duplicates on the website.

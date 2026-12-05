@@ -1,24 +1,24 @@
 {
   "engine": "Tectonic 0.17.0",
   "paper": "a4",
-  "profile_sha256": "19e50fe8edcaa2a4cf813a52923c8f332150b340c0c02f1aa425c1d036cec9a1",
+  "profile_sha256": "ad36716fb0114ad9e09376366085a2330f1799d543af7c7d6fa9bb0925e0e3db",
   "template_sha256": "2955dbe3b63b7466165358e99e950ca08b23c2e583857fb08532c7e8049ee446",
   "files": {
     "ai-ml-research": {
-      "tex": "9c98618c2cd195740da541f19b05f49befaea8c6aabb4a7b2abaae54f51d1b30",
-      "pdf": "3c2c75166a634c242fe0d6ad3204302071decb737428817ad63e27fcf7b270b2"
+      "tex": "1fc21a844ed8a0ee9e6fafeb6228ab3c93f83046899ebc6beca5ec8ed8e6ea44",
+      "pdf": "c996ff31edaaec8eb942b32f835b16a447912a66188ee7f5255b2779b846ade9"
     },
     "software-engineering": {
-      "tex": "710110b92f55dc68087eee9a898960563011a54b50c989d3c0f3f6f25a9ca87e",
-      "pdf": "885c4c651fc0dff56bbbc3b71fcaeea6d52135fc381713bd153ba6a3e67c2165"
+      "tex": "de5faee68aa4124ad9034d3d58a81f539046ecce078273e4428d74f76a2ac811",
+      "pdf": "5ccf35c9b14a3575e6d2b81e2794abb2c6abf70c77685504c6bf5d6735f0841e"
     },
     "quantitative-research": {
-      "tex": "413cd4d873c8a1e50da37e7e45d664bd89254ef25aadf8203dcbb9db29996b34",
-      "pdf": "d3afacd97fc106045ccfefed94090f89eae394bd96b5563e4ab2fb819d5c4501"
+      "tex": "d65cf79b299e7ac02ba6be798f1138674c23c522c88d0d8019e2a9ae300bd9f0",
+      "pdf": "886bbccd267487d3a824706c77a32063b3fca963092c978fd0c7b52c2731a31e"
     },
     "general-research": {
-      "tex": "6a7c038751d380fdbdc9e9dbb203fd55ba94426966d53e0117121792f5ee5e66",
-      "pdf": "62a3f3acf0fa1348534a6f346f6a5d4010ef83bb25f086c5d8dfd193c1786eba"
+      "tex": "f4c74ec20b73632049971b3485af628732f833444b93f0fed68e5d57cee8c1ce",
+      "pdf": "854728d15f5a3687bb71a1ad54b55af9e97bcc7adbc5749077f70d352d46c310"
     }
   }
 }

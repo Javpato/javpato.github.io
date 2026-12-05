@@ -9,7 +9,7 @@ def esc(s):
  return ''.join({'\\':r'\textbackslash{}','&':r'\&','%':r'\%','$':r'\$','#':r'\#','_':r'\_','{':r'\{','}':r'\}','~':r'\textasciitilde{}','^':r'\textasciicircum{}'}.get(c,c) for c in s)
 def href(url,label): return r'\href{'+url+'}{'+esc(label)+'}'
 def render_tex(p,r,paper):
- lines=[r'\begin{center}',r'{\LARGE\bfseries '+esc(p['name'])+r'}\\[4pt]',esc(r['positioning'])+r'\\[4pt]',href('mailto:'+p['email'],p['email'])+r'\\[2pt]', ' | '.join([href(p['github'],'github.com/Javpato'),href(p['linkedin'],'linkedin.com/in/javier-gomez-a01151283'),href(p['website'],'javpato.github.io')]),r'\end{center}',r'\section{Education}',r'\entry{'+esc(p['institution'])+'}{'+esc(p['education_dates'])+'}',esc(p['degree'])+r'\\[2pt]',r'Average: \textbf{'+esc(p['grade'])+'}.']
+ lines=[r'\begin{center}',r'{\LARGE\bfseries '+esc(p['name'])+r'}\\[4pt]',esc(r['positioning'])+r'\\[4pt]',href('mailto:'+p['email'],p['email'])+r'\\[2pt]', ' | '.join([href(p['github'],'github.com/Javpato'),href(p['linkedin'],'linkedin.com/in/javier-gomez-a01151283'),href(p['website'],'javpato.github.io')]),r'\end{center}',r'\section{Education}',r'\entry{'+esc(p['institution'])+'}{'+esc(p['education_dates'])+'}',esc(p['degree'])+r'\\[2pt]',esc(p['grade_label'])+r': \textbf{'+esc(p['grade'])+'}.']
  # Research and quant lead with projects; SWE exposes programming tools first.
  def skills(): return [r'\section{Technical Skills}']+[esc(s)+(r'\\[2pt]' if i<len(r['skills'])-1 else '') for i,s in enumerate(r['skills'])]
  if r['title']=='Software Engineering': lines+=skills()
@@ -34,18 +34,20 @@ def replace_region(text,name,content):
  pattern=r'<!-- generated:'+re.escape(name)+r':start -->.*?<!-- generated:'+re.escape(name)+r':end -->'
  if len(re.findall(pattern,text,re.S))!=1:raise ValueError('Expected exactly one region: '+name)
  return re.sub(pattern,lambda _:marked(name,content),text,flags=re.S)
-def site_content(p,fun):
- h=html.escape; base='../' if fun else ''; title='h2' if fun else 'h3'; card_title='h3' if fun else 'h4'
- bio=f'<p>{h(p["bio"])}</p><p><strong>{h(p["degree"])}</strong> · Average: {h(p["grade"])}.</p>'
+def cv_cards(p):
+ h=html.escape
  cards=[]
  for slug,r in p['roles'].items():
-  stem=base+'assets/cv/'+PREFIX+slug
+  stem='../assets/cv/'+PREFIX+slug
   revision=digest(PROFILE.read_bytes()+(ROOT/'cv/template.tex').read_bytes())[:12]
-  cards.append(f'<article class="cv-card" data-cv-role="{slug}"><{card_title}>{h(r["title"])}</{card_title}><p>{h(r["description"])}</p><div class="cv-actions"><a href="{stem}.pdf?v={revision}" target="_blank" rel="noopener" aria-label="View {h(r["title"])} PDF">View PDF</a><a href="{stem}.pdf?v={revision}" download aria-label="Download {h(r["title"])} PDF">Download PDF</a><a href="{stem}.tex?v={revision}" download aria-label="Download {h(r["title"])} LaTeX source">LaTeX source</a></div></article>')
- cvs=f'<{title} id="cv-heading">'+('&gt; ' if fun else '')+'CVs · Summer 2027'+f'</{title}><p class="cv-intro">Four focused, one-page CVs. Each PDF is paired with its editable LaTeX source.</p><div class="cv-grid">'+''.join(cards)+'</div>'
+  cards.append(f'<article class="cv-card" data-cv-role="{slug}"><h2>{h(r["title"])}</h2><p>{h(r["description"])}</p><div class="cv-actions"><a href="{stem}.pdf?v={revision}" target="_blank" rel="noopener" aria-label="View {h(r["title"])} PDF">View PDF</a><a href="{stem}.pdf?v={revision}" download aria-label="Download {h(r["title"])} PDF">Download PDF</a><a href="{stem}.tex?v={revision}" download aria-label="Download {h(r["title"])} LaTeX source">LaTeX source</a></div></article>')
+ return '<div class="cv-grid">'+''.join(cards)+'</div>'
+def site_content(p,fun):
+ h=html.escape; base='../' if fun else ''
+ bio=f'<p>{h(p["bio"])}</p><p><strong>{h(p["degree"])}</strong> · {h(p["grade_label"])}: {h(p["grade"])}.</p>'
  projects=[]
  for id,project in p['projects'].items():
-  links=' '.join(f'<a href="{h(project[key])}">{label}</a>' for key,label in [('demo','Live project'),('code','Source code')] if project[key])
+  links=' '.join(f'<a href="{h(project[key])}">{label}</a>' for key,label in [('demo',project.get('demo_label','Live project')),('code','Source code')] if project[key])
   if project.get('certificate'):
    links+=f' <a href="{h(base+project["certificate"])}" target="_blank" rel="noopener">Award certificate</a>'
   if fun and id in ['classifier','diffusion','ray']:
@@ -56,16 +58,20 @@ def site_content(p,fun):
   else:
    projects.append(f'<article class="portfolio-project" id="project-{id}"><h4>{h(project["title"])}</h4><p class="project-context">{h(project["context"])}</p><p>{h(project["summary"])}</p><p class="project-stack">{h(project["stack"])}</p><div class="project-links">{links}</div></article>')
  content=('<div class="pokedex-grid">' if fun else '<div class="portfolio-projects">')+''.join(projects)+'</div><p class="other-projects">Other projects: <a href="https://github.com/Javpato/FGWB">FGWB</a> · <a href="https://github.com/Javpato/Tetris">Tetris</a> · <a href="https://javpato.github.io/learning-website/">Learning Website</a></p>'
- return {'bio':bio,'cvs':cvs,'projects':content}
+ return {'bio':bio,'projects':content}
 def expected(p,paper):
  files={}
  for slug,r in p['roles'].items():files[ROOT/'assets/cv'/f'{PREFIX}{slug}.tex']=render_tex(p,r,paper)
- for file,fun in [('index.html',False),('funPage/index.html',True)]:
+ for file,regions,assets in [
+  ('index.html',site_content(p,False),['cv.css']),
+  ('funPage/index.html',site_content(p,True),['style.css','script.js']),
+  ('cvs/index.html',{'cvs':cv_cards(p)},['../cv.css']),
+ ]:
   path=ROOT/file;text=path.read_text()
-  for asset in (['style.css','script.js'] if fun else ['cv.css']):
+  for asset in assets:
    version=digest((path.parent/asset).read_bytes())[:12]
    text=re.sub(r'((?:href|src)=")'+re.escape(asset)+r'(?:\?v=[a-f0-9]+)?"',lambda m:m[1]+asset+'?v='+version+'"',text)
-  for name,content in site_content(p,fun).items():text=replace_region(text,name,content)
+  for name,content in regions.items():text=replace_region(text,name,content)
   files[path]=text
  return files
 def build(p,paper,out=None,role=None):
@@ -114,7 +120,7 @@ def main():
  if args.command=='check-generated':
   stale=[str(path.relative_to(ROOT)) for path,text in files.items() if not path.exists() or path.read_text()!=text]
   if stale:raise SystemExit('Stale generated files: '+', '.join(stale))
-  print('Generated LaTeX and both website regions match profile/template.');return
+  print('Generated LaTeX and website regions match profile/template.');return
  for path,text in files.items():path.write_text(text)
  build(p,args.paper)
 if __name__=='__main__':main()

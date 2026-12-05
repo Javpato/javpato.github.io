@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Browser regression tests against an isolated local or deployed portfolio."""
 import json, os, pathlib, hashlib
+from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 BASE=os.environ.get('SITE_URL','http://127.0.0.1:8765').rstrip('/')
@@ -13,12 +14,25 @@ with sync_playwright() as pw:
    context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
    page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
    response=page.goto(BASE+route,wait_until='networkidle');assert response.status==200
-   assert page.locator('[data-cv-role]').count()==4
+   assert page.locator('[data-cv-role]').count()==0
+   assert 'First-year average: 16.72/20' in page.locator('body').inner_text()
    assert page.locator('#project-battle').count()==1
    assert page.locator('body').inner_text().count('Learning Website')==1
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),f'Horizontal overflow {route} {width}'
-   for link in page.locator('#cvs a').all():
-    res=context.request.get(link.get_attribute('href') if link.get_attribute('href').startswith('http') else __import__('urllib.parse',fromlist=['urljoin']).urljoin(BASE+route,link.get_attribute('href')))
+   if route=='/':
+    page.locator('#theme-toggle').click();assert page.locator('html').evaluate("e=>e.classList.contains('dark')")
+   else:
+    button=page.locator('.open-demo');button.click();assert page.locator('#demo-modal').get_attribute('aria-hidden')=='false'
+    page.keyboard.press('Tab');assert page.locator('#demo-modal').evaluate('e=>e.contains(document.activeElement)')
+    page.keyboard.press('Escape');assert page.locator('#demo-modal').get_attribute('aria-hidden')=='true'
+    assert button.evaluate('e=>e===document.activeElement')
+    page.locator('.pokeball-btn').first.click();assert page.locator('.pokeball-btn').first.get_attribute('aria-expanded')=='true'
+   page.locator('nav a[href$="cvs/"]').click()
+   assert page.url==BASE+'/cvs/'
+   assert page.locator('[data-cv-role]').count()==4
+   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+   for link in page.locator('[data-cv-role] a').all():
+    res=context.request.get(urljoin(page.url,link.get_attribute('href')))
     assert res.status==200
     if '.pdf' in link.get_attribute('href'):assert res.body().startswith(b'%PDF')
     else:assert b'\\documentclass' in res.body()
@@ -29,18 +43,28 @@ with sync_playwright() as pw:
       download=pending.value;assert download.failure() is None
       local=ROOT/'assets/cv'/download.suggested_filename
       assert hashlib.sha256(pathlib.Path(download.path()).read_bytes()).digest()==hashlib.sha256(local.read_bytes()).digest()
-   page.locator('#cvs').scroll_into_view_if_needed();page.screenshot(path=str(OUT/f'{"fun" if "fun" in route else "normal"}-{width}.png'),full_page=False)
-   if route=='/':
-    page.locator('#theme-toggle').click();assert page.locator('html').evaluate("e=>e.classList.contains('dark')")
-   else:
-    button=page.locator('.open-demo');button.click();assert page.locator('#demo-modal').get_attribute('aria-hidden')=='false'
-    page.keyboard.press('Tab');assert page.locator('#demo-modal').evaluate('e=>e.contains(document.activeElement)')
-    page.keyboard.press('Escape');assert page.locator('#demo-modal').get_attribute('aria-hidden')=='true'
-    assert button.evaluate('e=>e===document.activeElement')
-    page.locator('.pokeball-btn').first.click();assert page.locator('.pokeball-btn').first.get_attribute('aria-expanded')=='true'
+   page.screenshot(path=str(OUT/f'cvs-{width}.png'))
    results.append({'route':route,'viewport':[width,height],'downloads':12,'overflow':False,'interactions':'pass'})
    context.close()
-  context=browser.new_context(java_script_enabled=False);page=context.new_page();page.goto(BASE+route);assert page.locator('#cvs').is_visible();assert page.locator('#project-battle').is_visible();context.close()
+  context=browser.new_context(java_script_enabled=False);page=context.new_page();page.goto(BASE+route);assert page.locator('nav a[href$="cvs/"]').is_visible();assert page.locator('#project-battle').is_visible();context.close()
+ for width in [390,1440]:
+  page=browser.new_page(viewport={'width':width,'height':900})
+  page.on('pageerror',lambda e:errors.append(str(e)))
+  assert page.goto(BASE+'/tiramisu-bakery/').status==200
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  page.screenshot(path=str(OUT/f'bakery-{width}.png'))
+  page.locator('#category').select_option(label='Galletas')
+  assert page.locator('.product:visible').count()==3
+  add=page.locator('#cocadas .add')
+  add.click();add.click()
+  page.reload()
+  assert page.locator('#count').inner_text()=='2'
+  page.locator('#items button').click()
+  assert page.locator('#total').inner_text()=='Total Q100'
+  page.locator('#checkout button').click()
+  assert 'Pedido de prueba completado. Total Q100' in page.locator('#receipt').inner_text()
+  assert page.locator('#count').inner_text()=='0'
+  page.close()
  browser.close()
 assert not errors,errors
 (OUT/'results.json').write_text(json.dumps({'base':BASE,'checks':results,'javascript_disabled':'pass','page_errors':errors},indent=2)+'\n')

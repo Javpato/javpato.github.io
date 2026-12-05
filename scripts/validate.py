@@ -22,7 +22,7 @@ def validate(directory,config=None):
   assert 1000<pdf.stat().st_size<1_000_000
   assert not reader.is_encrypted
   assert reader.metadata.author==p['name']
-  expected=[p['name'],r['positioning'],p['email'],'github.com/Javpato','linkedin.com/in/javier-gomez-a01151283','javpato.github.io','Education',p['institution'],p['education_dates'],p['degree'],p['grade']]
+  expected=[p['name'],r['positioning'],p['email'],'github.com/Javpato','linkedin.com/in/javier-gomez-a01151283','javpato.github.io','Education',p['institution'],p['education_dates'],p['degree'],p['grade_label'],p['grade']]
   if slug=='software-engineering':expected+=['Technical Skills']+r['skills']
   expected+=['Selected Projects']
   urls=['mailto:'+p['email'],p['github'],p['linkedin'],p['website']]
@@ -56,11 +56,13 @@ def validate(directory,config=None):
  if not config and directory==ROOT/'assets/cv':
   assert set(manifest['files'])==set(p['roles'])
   subprocess.run([sys.executable,str(ROOT/'scripts/cv.py'),'check-generated'],check=True)
-  for path in [ROOT/'index.html',ROOT/'funPage/index.html']:
-   soup=BeautifulSoup(path.read_text(),'html.parser');assert len(soup.select('[data-cv-role]'))==4
+  for path in [ROOT/'index.html',ROOT/'funPage/index.html',ROOT/'cvs/index.html',ROOT/'tiramisu-bakery/index.html']:
+   soup=BeautifulSoup(path.read_text(),'html.parser')
+   library = path.parent == ROOT/'cvs'
+   assert len(soup.select('[data-cv-role]')) == (len(p['roles']) if library else 0)
    assert all(a['href']=='mailto:'+p['email'] for a in soup.select('a[href^="mailto:"]')), 'Contact drift'
    assert '97%' not in soup.get_text()
-   for slug in p['roles']:
+   for slug in (p['roles'] if library else []):
     card=soup.select_one(f'[data-cv-role="{slug}"]');links=card.select('a');assert len(links)==3
     assert [urlsplit(a['href']).path.split('/')[-1] for a in links]==[PREFIX+slug+'.pdf',PREFIX+slug+'.pdf',PREFIX+slug+'.tex']
    for tag,attr in [('a','href'),('img','src'),('script','src'),('link','href')]:
